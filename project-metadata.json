@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "name": "atomic-json-state-store",
+  "title": "Atomic JSON State Store",
+  "summary": "Write and read small checksummed JSON state envelopes using same-directory temporary files, file synchronization and atomic replacement.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py write state.json input.json\npython tool.py read state.json",
+    "inputs": "Trusted local directory path and explicit read or write action, with JSON document input for writes.",
+    "outputs": "State document on reads or SHA-256 checksum and encoded size on successful writes.",
+    "documentation": "README.md",
+    "limitations": "Single-writer local file utility, not a distributed database, concurrent-update protocol or security boundary. SHA-256 is an accidental-corruption check, not authentication. File is synced before replacement; directory syncing is attempted only on POSIX and reported. Filesystem and power-loss guarantees vary. Use a trusted stable directory; never point at production state without review."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "state-management",
+    "json",
+    "atomic-write",
+    "automation",
+    "data-integrity",
+    "python",
+    "unlimitedbd-labs",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#StateManagement",
+    "#Json",
+    "#AtomicWrite",
+    "#Automation",
+    "#DataIntegrity",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Write and read small checksummed JSON state envelopes using same-directory temporary files, file synchronization and atomic replacement. Inputs: Trusted local directory path and explicit read or write action, with JSON document input for writes. Outputs: State document on reads or SHA-256 checksum and encoded size on successful writes. Limits: Single-writer local file utility, not a distributed database, concurrent-update protocol or security boundary. SHA-256 is an accidental-corruption check, not authentication. File is synced before replacement; directory syncing is attempted only on POSIX and reported. Filesystem and power-loss guarantees vary. Use a trusted stable directory; never point at production state without review.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

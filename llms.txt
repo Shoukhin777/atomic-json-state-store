@@ -1,0 +1,21 @@
+# Atomic JSON State Store
+
+> Write and read small checksummed JSON state envelopes using same-directory temporary files, file synchronization and atomic replacement.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Trusted local directory path and explicit read or write action, with JSON document input for writes.
+- Output: State document on reads or SHA-256 checksum and encoded size on successful writes.
+- Example: python tool.py write state.json input.json; python tool.py read state.json
+- Test: python -m unittest -v
+- Limits: Single-writer local file utility, not a distributed database, concurrent-update protocol or security boundary. SHA-256 is an accidental-corruption check, not authentication. File is synced before replacement; directory syncing is attempted only on POSIX and reported. Filesystem and power-loss guarantees vary. Use a trusted stable directory; never point at production state without review.
